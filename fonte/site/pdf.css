@@ -1,0 +1,54 @@
+
+@page { size: A4; margin: 18mm 17mm 20mm 17mm;
+  @bottom-left { content: "BRAND · LABEL"; font: 600 8pt "Inter"; color: #a07a3c; }
+  @bottom-right { content: counter(page); font: 700 8pt "Inter"; color: #8e1b1b; } }
+@page cover { margin: 0; @bottom-left{content:none} @bottom-right{content:none} }
+html { font-family: "Inter", "DejaVu Sans", sans-serif; font-size: 10.2pt; color: #2b2320; line-height: 1.5; }
+.cover { page: cover; height: 297mm; width: 210mm; box-sizing: border-box; padding: 30mm 22mm;
+  background: radial-gradient(circle at 88% 12%, rgba(212,168,83,.55) 0, rgba(212,168,83,0) 38%),
+              radial-gradient(circle at 8% 92%, rgba(31,92,60,.9) 0, rgba(31,92,60,0) 45%), #7a1515;
+  color: #fff; page-break-after: always; position: relative; }
+.cover .brand { font-family: "Caladea"; font-style: italic; font-size: 16pt; color: #f1d58f; letter-spacing: .04em; }
+.cover .stars { margin-top: 6mm; color: #f1d58f; font-size: 14pt; letter-spacing: 6mm; font-family: "DejaVu Sans"; }
+.cover .kicker { margin-top: 58mm; display: inline-block; background: #f1d58f; color: #5c0f0f; font-weight: 800; font-size: 9pt; letter-spacing:.12em; text-transform: uppercase; padding: 2mm 4mm; border-radius: 1.5mm; }
+.cover h1.t { font-family: "Caladea"; font-size: 46pt; line-height: 1.02; font-weight: 700; margin: 6mm 0 6mm; color:#fff; border:none; padding:0; page-break-before: avoid; }
+.cover .sub { font-size: 14pt; color: #f6e6e0; max-width: 150mm; line-height:1.4; }
+.cover .foot { position: absolute; bottom: 22mm; left: 22mm; right: 22mm; font-size: 8.5pt; color: #f0cfc8; border-top: 1px solid rgba(241,213,143,.5); padding-top: 4mm; }
+nav#TOC { page-break-after: always; }
+nav#TOC::before { content: "Sumário"; display:block; font-family:"Caladea"; font-weight: 700; font-size: 26pt; color:#7a1515; margin-bottom: 5mm; border-bottom: 2px solid #d4a853; padding-bottom: 2mm; }
+nav#TOC ul { list-style: none; padding: 0; margin: 0; }
+nav#TOC > ul > li { margin-top: 3mm; font-weight: 800; color: #1f5c3c; font-size: 10.5pt; }
+nav#TOC > ul > li > a { color: #1f5c3c; }
+nav#TOC ul ul { columns: 2; column-gap: 8mm; margin-top: 1mm; }
+nav#TOC ul ul li { font-weight: 500; font-size: 8.8pt; padding: .6mm 0; border-bottom: 1px dotted #e6d9c4; break-inside: avoid; color:#2b2320; }
+nav#TOC a { color: #2b2320; text-decoration: none; }
+nav#TOC a::after { content: target-counter(attr(href), page); float: right; color: #8e1b1b; font-weight: 700; }
+h1 { font-family: "Caladea"; font-weight: 700; font-size: 26pt; color: #7a1515; page-break-before: always; margin: 0 0 5mm; padding-bottom: 2mm; border-bottom: 2px solid #d4a853; }
+h2 { font-family: "Caladea"; font-weight: 700; font-size: 16pt; color: #1f5c3c; margin: 7mm 0 1.5mm; page-break-after: avoid; }
+h3 { font-weight: 800; font-size: 11pt; color: #7a1515; margin: 5mm 0 1.5mm; page-break-after: avoid; }
+section.level2 { page-break-inside: avoid; border-top: 1px solid #efe4d2; padding-top: 1mm; }
+section.level1 > section.level2:first-of-type { border-top: none; }
+section.longsec { page-break-inside: auto; }
+section.newpage { page-break-before: always; border-top: none; }
+section.longsec table { page-break-inside: auto; font-size: 8.8pt; }
+section.longsec td { padding: 1.1mm 2.5mm; }
+thead { display: table-header-group; } tr { page-break-inside: avoid; }
+p { margin: 0 0 2mm; }
+strong { color: #5c0f0f; }
+ul, ol { padding-left: 6mm; margin: 0 0 2.5mm; } li { margin-bottom: .8mm; }
+blockquote { margin: 2mm 0 3mm; padding: 2.5mm 4mm; background: #fbf4e6; border-left: 4px solid #d4a853; border-radius: 1.5mm; font-size: 9.4pt; color: #4a3a1e; page-break-inside: avoid; }
+blockquote p { margin: 0; }
+table { width: 100%; border-collapse: collapse; margin: 2mm 0 4mm; font-size: 9.2pt; page-break-inside: avoid; }
+th { background: #1f5c3c; color: #fff; text-align: left; padding: 1.8mm 2.5mm; font-weight: 700; }
+td { padding: 1.6mm 2.5mm; border-bottom: 1px solid #ece3d3; vertical-align: top; }
+tr:nth-child(even) td { background: #fbf7f0; }
+ul.task-list { list-style: none; padding-left: 1mm; }
+ul.task-list input { appearance: none; -webkit-appearance: none; display: inline-block; width: 3.2mm; height: 3.2mm; border: 1.5px solid #8e1b1b; border-radius: .8mm; margin: 0 2mm 0 0; vertical-align: -0.5mm; }
+.preencher table { page-break-inside: auto; }
+.preencher td { height: 7.5mm; border-bottom: 1px solid #d9c9ad; }
+.preencher tr:nth-child(even) td { background: #fdfaf4; }
+/* ajustes do pacote 1087: sumário longo */
+nav#TOC ul ul li { position: relative; padding-right: 10mm; font-size: 8.4pt; }
+nav#TOC ul ul li a::after { float: none; position: absolute; right: 0; top: .6mm; }
+nav#TOC > ul > li > a::after { float: none; position: absolute; right: 0; }
+nav#TOC > ul > li { position: relative; }
